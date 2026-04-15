@@ -1,22 +1,15 @@
-import i18next from 'i18next';
-import HttpApi from 'i18next-http-backend';
+// In your app.js file
 
 i18next
   .use(HttpApi)
   .init({
-    lng: 'en', // default language
+    lng: 'en',
     fallbackLng: 'en',
     backend: {
-      loadPath: '/locales/{{lng}}/translation.json',
+      // Add your repository name to the path here
+      loadPath: '/YOUR_REPOSITORY/locales/{{lng}}/translation.json',
     },
   })
   .then(() => {
     updateContent();
   });
-
-function updateContent() {
-  document.querySelectorAll('[data-i18n]').forEach(element => {
-    const key = element.getAttribute('data-i18n');
-    element.textContent = i18next.t(key);
-  });
-}
